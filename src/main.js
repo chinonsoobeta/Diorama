@@ -1,6 +1,5 @@
 // The map page: loads one city's timetable, draws its vehicles where they should be, and keeps time.
 import 'maplibre-gl/dist/maplibre-gl.css';
-import './base.css';
 import './style.css';
 import { Map as LibreMap, setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';

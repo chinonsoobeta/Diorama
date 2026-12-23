@@ -1,3 +1,4 @@
+@import './base.css';
 /* The map page: the map fills the window and everything else floats along its edges. */
 :root { --gap: 20px; --view: 100dvh; --foot: 0px; --low: max(var(--gap), var(--foot) + 4px); } /* foot: the height of #legend. low: where the bars at the bottom begin */
 html, body { height: 100%; overflow: hidden; }

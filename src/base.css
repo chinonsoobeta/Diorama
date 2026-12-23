@@ -1,4 +1,4 @@
-/* What both pages share. */
+/* What all pages share. Each page's own styles import it at their top, so that they win over it in the built site too. */
 @import '@fontsource-variable/overpass';
 :root { --ink: #101c2b; --ground: #0d1724; --raise: #1f3044; --lift: #2b4058; --line: #2b3d52; --edge: #33475d; --text: #eef4f8; --soft: #b9c8d6; --signal: #ffd23f; color-scheme: dark; }
 *, ::before, ::after { box-sizing: border-box; }

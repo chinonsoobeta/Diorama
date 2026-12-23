@@ -1,5 +1,4 @@
 // The front page: seven cities to open, and a day in Toronto to drag through.
-import './base.css';
 import './landing.css';
 import { credits, forAll, mapCredit, weatherCredit } from './credits.js';
 import { $, area, el, put, set } from './ui.js';

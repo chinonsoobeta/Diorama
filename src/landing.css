@@ -1,3 +1,4 @@
+@import './base.css';
 /* The front page. */
 :root { --edge: #3a4f66; --line: #26384c; --side: clamp(20px, 4.5vw, 64px); --between: clamp(80px, 9.5vw, 144px); }
 html { scroll-behavior: smooth; }

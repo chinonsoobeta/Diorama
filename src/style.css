@@ -1,6 +1,6 @@
 @import './base.css';
 /* The map page: the map fills the window and everything else floats along its edges. */
-:root { --gap: 20px; --view: 100dvh; --foot: 0px; --low: max(var(--gap), var(--foot) + 4px); } /* foot: the height of #legend. low: where the bars at the bottom begin */
+:root { --gap: 20px; --side: max(var(--gap), env(safe-area-inset-left), env(safe-area-inset-right)); --view: 100dvh; --foot: 0px; --low: max(var(--gap), var(--foot) + 4px); } /* side: clear of a phone's camera when it is held sideways. foot: the height of #legend. low: where the bars at the bottom begin */
 html, body { height: 100%; overflow: hidden; }
 body { background: #2b3655; }
 #map { position: absolute; inset: 0; z-index: 0; }
@@ -13,7 +13,7 @@ button { touch-action: manipulation; }
 .stripes i { width: 5px; height: 20px; border-radius: 2px; }
 
 /* --- the top bar --- */
-#top { position: absolute; z-index: 2; left: var(--gap); top: var(--gap); max-width: calc(100% - 2 * var(--gap) - 58px); height: 56px; display: flex; background: var(--ink); border-radius: 14px; }
+#top { position: absolute; z-index: 2; left: var(--side); top: var(--gap); max-width: calc(100% - 2 * var(--side) - 58px); height: 56px; display: flex; background: var(--ink); border-radius: 14px; }
 #top :where(button, a) { position: relative; flex: none; height: 44px; margin: 6px; padding: 4px 10px 0; display: flex; align-items: center; gap: 10px; border-radius: 9px; color: #fff; white-space: nowrap; }
 #top :where(button)::before { content: ''; position: absolute; left: -6.5px; top: 0; bottom: 0; width: 1px; background: var(--edge); }
 #top :where(button, a):hover, #top [aria-expanded='true'] { background: var(--raise); }
@@ -30,12 +30,12 @@ button { touch-action: manipulation; }
 #all { padding: 0 14px; }
 #search { font-weight: 600; }
 #search svg { margin-top: -4px; }
-#leave { position: absolute; z-index: 2; left: var(--gap); top: var(--gap); height: 56px; padding: 4px 22px 0 18px; display: flex; align-items: center; gap: 12px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 18px; font-weight: 700; }
+#leave { position: absolute; z-index: 2; left: var(--side); top: var(--gap); height: 56px; padding: 4px 22px 0 18px; display: flex; align-items: center; gap: 12px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 18px; font-weight: 700; }
 #leave svg { margin-top: -4px; }
 #leave:hover { background: var(--raise); }
 
 /* --- the panel --- */
-#panel { --top: 88px; position: absolute; z-index: 3; left: var(--gap); top: var(--top); width: 372px; max-height: calc(100dvh - var(--top) - var(--low) - var(--bar, 84px) - var(--clear, 14px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; background: var(--ink); border-radius: 14px; outline: 0; }
+#panel { --top: 88px; position: absolute; z-index: 3; left: var(--side); top: var(--top); width: 372px; max-height: calc(100dvh - var(--top) - var(--low) - var(--bar, 84px) - var(--clear, 14px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; background: var(--ink); border-radius: 14px; outline: 0; }
 .riding #panel { --clear: 64px; } /* "Face forward" may be there */
 #panel button:hover { background-color: var(--raise); }
 #panel .views .stop:hover { background: none; color: #fff; }
@@ -89,7 +89,7 @@ button { touch-action: manipulation; }
 .rides small:empty { display: none; }
 .rides svg { flex: none; width: 38px; margin-top: -4px; color: var(--signal); }
 @media (min-width: 1000px) { /* room for two columns: everything fits without scrolling */
-  #panel.city { width: 812px; max-width: calc(100% - 2 * var(--gap) - 62px); display: grid; grid-template-columns: 372px minmax(0, 1fr); }
+  #panel.city { width: 812px; max-width: calc(100% - 2 * var(--side) - 62px); display: grid; grid-template-columns: 372px minmax(0, 1fr); }
   .city .rides { border-top: 0; border-left: 1px solid var(--line); }
   .city .areas { grid-column: 1 / -1; }
 }
@@ -111,7 +111,7 @@ button { touch-action: manipulation; }
 .group { margin: 0 8px; padding: 8px 0; border-top: 1px solid var(--line); }
 .group .chips { padding: 6px 12px 8px; }
 /* the weather, beside its button. In a low window it opens higher up, to be seen whole. */
-@media (min-width: 761px) { #panel.weather { --clear: 56px; --top: clamp(var(--gap), calc(100dvh - var(--low) - var(--bar, 84px) - 56px - 400px), 283px); left: auto; right: calc(var(--gap) + 58px); width: 360px; } }
+@media (min-width: 761px) { #panel.weather { --clear: 56px; --top: clamp(var(--gap), calc(100dvh - var(--low) - var(--bar, 84px) - 56px - 400px), 283px); left: auto; right: calc(var(--side) + 58px); width: 360px; } }
 .looks { padding: 8px; }
 #report { padding: 10px 12px 8px; font-size: 15px; line-height: 1.45; color: var(--soft); }
 #report span { display: block; }
@@ -166,7 +166,7 @@ time { padding-top: 3px; white-space: nowrap; font-variant-numeric: tabular-nums
 .calling .badge { min-width: 0; padding: 3px 6px 0; border-radius: 5px; font-size: 14px; font-weight: 750; }
 
 /* --- map tools --- */
-#tools { position: absolute; z-index: 1; right: var(--gap); top: var(--gap); width: 48px; display: grid; gap: 10px; }
+#tools { position: absolute; z-index: 1; right: var(--side); top: var(--gap); width: 48px; display: grid; gap: 10px; }
 #tools > div { overflow: hidden; background: var(--ink); border-radius: 14px; }
 #tools button { width: 48px; height: 48px; display: grid; place-items: center; }
 #tools button:hover, #tools [aria-expanded='true'] { background: var(--raise); }
@@ -180,7 +180,7 @@ time { padding-top: 3px; white-space: nowrap; font-variant-numeric: tabular-nums
 #weather.on { border-radius: 14px; box-shadow: inset 0 0 0 2px var(--signal); }
 
 /* --- the bottom edge --- */
-#dock { position: absolute; z-index: 1; left: var(--gap); right: var(--gap); bottom: var(--low); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end; gap: 8px; pointer-events: none; }
+#dock { position: absolute; z-index: 1; left: var(--side); right: var(--side); bottom: var(--low); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end; gap: 8px; pointer-events: none; }
 #dock > * { pointer-events: auto; }
 #credit { display: flex; background: var(--ink); border-radius: 8px; font-size: 14px; line-height: 1; color: #cfdae4; }
 #credit > span { padding: 11px 4px 7px 12px; white-space: nowrap; }
@@ -195,7 +195,7 @@ time { padding-top: 3px; white-space: nowrap; font-variant-numeric: tabular-nums
   #dock:has(#date:focus) #notice { margin-left: 440px; }
 }
 #forward { margin: 0 auto; min-height: 46px; padding: 4px 20px 0; border-radius: 12px; background: var(--signal); color: var(--ink); font-weight: 750; }
-#legend { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 5px var(--gap) 2px; background: #101c2ba6; font-size: 12px; line-height: 1.35; color: #e3ebf2; text-align: center; text-wrap: balance; pointer-events: none; }
+#legend { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 5px var(--side) 2px; background: #101c2ba6; font-size: 12px; line-height: 1.35; color: #e3ebf2; text-align: center; text-wrap: balance; pointer-events: none; }
 @media (max-height: 500px) { #legend { padding-block: 3px 1px; font-size: 11px; line-height: 1.25; } }
 .bar { flex: 1 0 100%; min-width: 0; min-height: 78px; padding: 8px 20px 7px 18px; display: flex; align-items: center; gap: 20px; background: var(--ink); border-radius: 16px; }
 .play { flex: none; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%; background: var(--signal); }
@@ -284,7 +284,7 @@ time { padding-top: 3px; white-space: nowrap; font-variant-numeric: tabular-nums
 #cinema div > span:not(:empty) { margin: 5px 14px 0 0; }
 #cinema p { grid-column: 1 / -1; display: flex; }
 #cinema p > :not(:empty) ~ :not(:empty) { margin-left: 12px; padding-left: 12px; box-shadow: inset 1px 0 #fff8; }
-#cinema button { position: absolute; left: var(--gap); top: var(--gap); height: 56px; padding: 4px 22px 0; border-radius: 14px; background: var(--ink); color: #fff; font-size: 18px; font-weight: 700; opacity: 0; transition: opacity 0.4s; }
+#cinema button { position: absolute; left: var(--side); top: var(--gap); height: 56px; padding: 4px 22px 0; border-radius: 14px; background: var(--ink); color: #fff; font-size: 18px; font-weight: 700; opacity: 0; transition: opacity 0.4s; }
 #cinema.awake { cursor: pointer; }
 #cinema.awake button { opacity: 1; }
 
@@ -323,7 +323,7 @@ html:lang(en) #stuck > :lang(fr), html:lang(fr) #stuck > :lang(en) { display: no
 
 @media (max-width: 760px) {
   :root { --gap: 12px; }
-  #top { right: var(--gap); max-width: none; }
+  #top { right: var(--side); max-width: none; }
   #top :where(button, a) { margin: 6px 5px; padding-inline: 8px; }
   #top :where(button)::before { left: -5.5px; }
   #home { padding: 0 4px !important; }
@@ -369,7 +369,7 @@ html:lang(en) #stuck > :lang(fr), html:lang(fr) #stuck > :lang(en) { display: no
   .folded #grip-time { grid-area: 2 / 2; padding: 0; font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--soft); }
   .folded #grip .speed, .folded #panel > :not(#grip) { display: none; }
   .card .head { padding-top: 12px; }
-  #panel.search { top: var(--gap); left: var(--gap); right: var(--gap); bottom: auto; max-height: calc(var(--view) - var(--gap) - var(--low)); padding: 0; border-radius: 14px; }
+  #panel.search { top: var(--gap); left: var(--side); right: var(--side); bottom: auto; max-height: calc(var(--view) - var(--gap) - var(--low)); padding: 0; border-radius: 14px; }
   .stops .stop { min-height: 48px; }
   .serving .badge { position: relative; min-height: 40px; padding-top: 8px; }
   .serving .badge::after { content: ''; position: absolute; inset: -4px; } /* easier to tap */

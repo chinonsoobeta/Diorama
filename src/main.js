@@ -126,7 +126,7 @@ async function pollLive() {
   nextPoll = Date.now() + 90_000;
   try {
     const answer = await fetch(`/api/live/${cityKey}`, { signal: AbortSignal.timeout(20_000) }); if (!answer.ok) throw new Error(`Live reports: ${answer.status}`);
-    const r = await answer.json(); state.live = r.status ?? 'error'; if (r.wait >= 0) nextPoll = Date.now() + r.wait; // when there may be news
+    const r = await answer.json(); state.live = r.status ?? 'error'; if (r.wait >= 0) nextPoll = Date.now() + r.wait - 1000 * (answer.headers.get('age') ?? 0); // when there may be news. An answer that was kept has waited a while already
     for (const v of r.vehicles ?? []) if (!(reports.get(v.trip)?.time > v.time)) reports.set(v.trip, v);
   } catch { state.live = 'error'; }
   if (state.synced) correct();

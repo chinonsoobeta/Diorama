@@ -96,20 +96,18 @@ The front page describes one day, Tuesday, December 22, 2026. The date is typed 
 | `rem` | https://donnees.artm.quebec/catalogue/dataset/offres-de-service-planifie-du-reseau-express-metropolitain |
 
 ## Putting it online
-`public/data` is not in the repository, so the site is built on the computer that has the timetables, with `npm run build`, and `dist/` is uploaded. Besides the pages it holds the cities' files, packed and with a mark of their content in their names, and the licences. Any host for static files will do, if it can do this:
-- Send these headers with every file, the scripts too:
+The site is on Vercel, in the project `diorama`. `public/data` is not in the repository, so the site is built on the computer that has the timetables and uploaded from there:
 
-      Content-Security-Policy: default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://tiles.openfreemap.org https://api.weather.gc.ca; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
-      Referrer-Policy: strict-origin-when-cross-origin
-      X-Content-Type-Options: nosniff
-      Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), screen-wake-lock=(self)
+    npm run deploy   # checks, builds and uploads. It needs Vercel's tool: npm i -g vercel
 
-- Let browsers keep `assets/` and `data/` for a year, since a changed file gets a new name, and ask for the pages (`.html`) afresh each time.
-- Compress text. The `.bin` files in `data/` are packed already and are sent as they are, without a `Content-Encoding`.
-- Answer addresses that don't exist with `404.html` and the status 404.
+Don't connect the GitHub repository in Vercel. A build there finds no timetables and fails.
 
-Keep the last release's `assets/` and `data/` for a while, for those who still have the old page open.
-Live reports need a small server that answers `/api/live/<city>` as `tools/live-proxy.js` does, one for all visitors. It doesn't exist yet. Without it the map says that live reports aren't available right now, and everything else works.
+- `vercel.json` holds the security headers. It also lets browsers keep `assets/` and the cities' files for a year, since a changed file gets a new name.
+- The `.bin` files in `data/` are packed already and are sent as they are, without a `Content-Encoding`.
+- Addresses that don't exist get `404.html` and the status 404.
+- `api/live/[city].js` fetches the live reports, as the dev server does at home. Vercel keeps each answer until there may be news, so visitors share one request to the agency every 90 seconds.
+- Vancouver's live reports need the TransLink key: `vercel env add TRANSLINK_API_KEY production`, then deploy again. Without it the map says that live reports aren't available right now, and everything else works.
+- `vercel rollback` brings back the release before.
 
 ## What is approximate
 - Positions between stops are estimated. Many agencies publish train times in whole minutes, so I choose the moment within each minute that makes the trip as even as possible. Trains start, brake and cruise at the usual rates and top speed of their line, and only go faster where the timetable leaves no other way. They still stop at every station within the published minute.

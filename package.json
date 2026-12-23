@@ -3,10 +3,12 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": { "node": ">=22" },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "check": "node tools/check.js",
+    "deploy": "npm test && vercel build --prod && vercel deploy --prebuilt --prod",
     "test": "node --test test/*.test.js",
     "data": "python3 -I tools/build_data.py vancouver && python3 -I tools/build_data.py montreal && python3 -I tools/build_data.py toronto && python3 -I tools/build_data.py calgary && python3 -I tools/build_data.py edmonton && python3 -I tools/build_data.py ottawa && python3 -I tools/build_data.py waterloo && node tools/figures.js"
   },

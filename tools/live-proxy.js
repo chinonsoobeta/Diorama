@@ -50,7 +50,11 @@ export function liveProxy(feeds, fetcher = fetch, now = Date.now) {
   return async (_req, res) => {
     res.setHeader('Content-Type', 'application/json');
     res.setHeader('Cache-Control', 'no-store');
-    const answer = (what) => res.end(JSON.stringify({ ...what, wait: Math.max(0, last + MIN_GAP - now()) }));
+    const answer = (what) => {
+      const wait = Math.max(0, last + MIN_GAP - now());
+      res.setHeader('Vercel-CDN-Cache-Control', `max-age=${Math.ceil(wait / 1000)}`); // online, Vercel keeps the answer for everyone until there may be news
+      res.end(JSON.stringify({ ...what, wait }));
+    };
     try {
       if (now() - last >= MIN_GAP) pending = refresh();
       await pending;
@@ -67,7 +71,7 @@ export function liveRouter(key) {
   if (!key) console.log('There is no TransLink key, so Vancouver has no live reports.');
   const cities = Object.fromEntries(Object.entries({ ...FEEDS, vancouver }).map(([c, f]) => [c, liveProxy(f)]));
   return (req, res) => {
-    const city = req.url.split('?')[0].slice(1), from = req.headers['sec-fetch-site'] ?? 'none';
+    const city = req.url.split('?')[0].split('/').pop(), from = req.headers['sec-fetch-site'] ?? 'none';
     if (req.method !== 'GET' || !['same-origin', 'none'].includes(from)) { res.statusCode = 403; return res.end('{}'); }
     if (Object.hasOwn(cities, city)) return cities[city](req, res);
     res.statusCode = 404; res.end('{}');

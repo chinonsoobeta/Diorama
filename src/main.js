@@ -171,7 +171,9 @@ async function start() {
   polling = setInterval(() => {
     pollLive(); ask(); if (streets || document.hidden) return;
     if (++checks === 2) tell(() => say('The street map isn’t loading right now. Transit lines and vehicles still work.')); // ten seconds in view without a single street
-    if (checks === again) { again *= 2; const osm = map.getSource('osm'); osm.setUrl(osm.url); } // after 30 seconds, one minute, two…: MapLibre itself asks only once where the tiles are
+    if (checks === again) { // after 30 seconds, one minute, two…: MapLibre itself asks only once where the tiles are. Tiles that failed have to go first, or it waits for them for good
+      again *= 2; map.style.tileManagers?.osm?.clearTiles(); const osm = map.getSource('osm'); osm.setUrl(osm.url);
+    }
   }, 5000);
   loading.classList.add('done'); setTimeout(() => { if (loading.classList.contains('done')) loading.remove(); }, 450);
 }

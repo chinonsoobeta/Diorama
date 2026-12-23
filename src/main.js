@@ -176,11 +176,12 @@ async function start() {
   }, 5000);
   loading.classList.add('done'); setTimeout(() => { if (loading.classList.contains('done')) loading.remove(); }, 450);
 }
-/** Waits for the first full picture. If the streets take longer than 8 seconds, the map opens without them. It cannot do without MapLibre's worker, which also draws the stations. */
+/** Waits for the first full picture. If the streets take longer than 8 seconds, the map opens without them. It cannot do without MapLibre's worker, which also draws the stations.
+ *  Only time in which the browser draws counts: a page opened in the background gets its map once someone looks at it. */
 async function ready() {
-  const since = performance.now(), whole = map.once('load');
-  while (!(await Promise.race([whole, new Promise((r) => { setTimeout(r, 500); })]))) {
-    const waited = performance.now() - since;
+  const whole = map.once('load'); let waited = 0;
+  while (!(await Promise.race([whole, new Promise((r) => { requestAnimationFrame(() => setTimeout(r, 500)); })]))) {
+    waited += 500;
     if (waited > 8000 && map.isSourceLoaded('stations')) return;
     if (waited > 20_000) throw new Error('the map’s worker never answered');
   }

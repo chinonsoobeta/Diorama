@@ -3,8 +3,8 @@ import french, { brief } from './french.js';
 
 /** Small things worth remembering between visits. A private window may refuse; then nothing is remembered. */
 export const memory = {
-  get(name) { try { return localStorage.getItem(`viaduct-${name}`); } catch { return null; } },
-  set(name, value) { try { localStorage.setItem(`viaduct-${name}`, value); } catch { /* fine */ } },
+  get(name) { try { return localStorage.getItem(`diorama-${name}`); } catch { return null; } },
+  set(name, value) { try { localStorage.setItem(`diorama-${name}`, value); } catch { /* fine */ } },
 };
 
 const page = globalThis.document?.documentElement, phone = globalThis.matchMedia?.('(max-width: 760px)'); // both absent in tests

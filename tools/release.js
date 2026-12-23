@@ -20,7 +20,7 @@ function licence(name) {
   if (!text) throw new Error(`No licence found for ${name}`);
   return `${RULE}${name} ${JSON.parse(readFileSync(`${LIBS}${name}/package.json`)).version}\n${'='.repeat(100)}\n\n${text.trim()}`;
 }
-const licences = () => `Viaduct is made with the software below. These are its licences.\nMapLibre GL JS comes first, then the libraries inside it, then Three.js, and last Overpass, the typeface.${['maplibre-gl', ...inside(), 'three', '@fontsource-variable/overpass'].map(licence).join('')}\n`;
+const licences = () => `Diorama is made with the software below. These are its licences.\nMapLibre GL JS comes first, then the libraries inside it, then Three.js, and last Overpass, the typeface.${['maplibre-gl', ...inside(), 'three', '@fontsource-variable/overpass'].map(licence).join('')}\n`;
 
 export function release() {
   let names, out;

@@ -89,7 +89,7 @@ function write(how = 'replaceState', underWay = moving()) {
 }
 const entitle = () => {
   const about = state.picked ?? (state.only && { route: state.only }), name = state.cinema ? say('Cinematic mode') : about && nameOf(about);
-  document.title = name ? say('Viaduct: {name}, {city}', { name, city: say(city.name) }) : say('Viaduct: {city}', { city: say(city.name) });
+  document.title = name ? say('Diorama: {name}, {city}', { name, city: say(city.name) }) : say('Diorama: {city}', { city: say(city.name) });
 };
 
 function record() {

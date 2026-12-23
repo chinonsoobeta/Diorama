@@ -1,4 +1,4 @@
-# Viaduct
+# Diorama
 
 A 3D map of transit in Canadian cities, moving to published timetables.
 

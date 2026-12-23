@@ -208,7 +208,7 @@ function sourcesMenu() {
   return {
     key: 'sources',
     build: () => [cardHead(null, say('Where the data comes from')), el('div', { className: 'prose' }, el('p', {}, span()), ...credits(city), ...forAll(), weatherCredit(),
-      mapCredit(), el('p', {}, say('I built Viaduct as a personal project. It isn’t affiliated with or endorsed by any transit agency.')))],
+      mapCredit(), el('p', {}, say('I built Diorama as a personal project. It isn’t affiliated with or endorsed by any transit agency.')))],
   };
 }
 

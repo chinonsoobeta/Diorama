@@ -1,7 +1,7 @@
-// French for every phrase Viaduct shows. The keys are the English text exactly as it is written in the pages and the code.
+// French for every phrase Diorama shows. The keys are the English text exactly as it is written in the pages and the code.
 export default {
   // Landing page: title, menu and opening
-  'Viaduct, a 3D map of Canadian transit': 'Viaduct, une carte 3D du transport en commun au Canada',
+  'Diorama, a 3D map of Canadian transit': 'Diorama, une carte 3D du transport en commun au Canada',
   'Follow trains, buses, streetcars and ferries on a 3D map of seven Canadian cities. Positions are estimates from timetables and live reports.': 'Suivez les trains, les autobus, les tramways et les traversiers de sept villes canadiennes sur une carte 3D. Les positions sont estimées à partir des horaires et des données en temps réel.',
   'On this page': 'Sur cette page',
   'Ride along': 'À bord',
@@ -61,7 +61,7 @@ export default {
   'If you’re catching a bus': 'Si vous avez un autobus à prendre',
   'Don’t rely on these estimates. Check departure times with your local transit agency.': 'Ne vous fiez pas à ces estimations. Vérifiez les heures de départ auprès de votre société de transport.',
   'This site sets no cookies and doesn’t track you. It remembers your language, city and weather choice in your browser. Map tiles come from OpenFreeMap and current weather from Environment and Climate Change Canada, so each of them sees your IP address when you use it.': 'Ce site n’utilise aucun témoin (cookie) et ne vous suit pas. Votre navigateur retient la langue, la ville et la météo que vous avez choisies. Le fond de carte vient d’OpenFreeMap et la météo actuelle, d’Environnement et Changement climatique Canada : chacun voit donc votre adresse IP lorsque vous y faites appel.',
-  'I built Viaduct as a personal project. It isn’t affiliated with or endorsed by any transit agency.': 'J’ai créé Viaduct comme projet personnel. Il n’est affilié à aucune société de transport, et aucune ne le cautionne.',
+  'I built Diorama as a personal project. It isn’t affiliated with or endorsed by any transit agency.': 'J’ai créé Diorama comme projet personnel. Il n’est affilié à aucune société de transport, et aucune ne le cautionne.',
   'Map data from OpenStreetMap contributors, OpenMapTiles and OpenFreeMap.': 'Données cartographiques\u00a0: OpenMapTiles, OpenFreeMap et les contributeurs d’OpenStreetMap.',
   'Data sources and licences': 'Sources et licences des données',
 
@@ -77,9 +77,9 @@ export default {
   'in Montréal': 'à Montréal',
 
   // Map: top bar and panels
-  'Viaduct: {city}': 'Viaduct\u00a0: {city}',
-  'Viaduct: {name}, {city}': 'Viaduct\u00a0: {name}, {city}',
-  'Viaduct home page': 'Page d’accueil de Viaduct',
+  'Diorama: {city}': 'Diorama\u00a0: {city}',
+  'Diorama: {name}, {city}': 'Diorama\u00a0: {name}, {city}',
+  'Diorama home page': 'Page d’accueil de Diorama',
   'All lines': 'Toutes les lignes',
   'Show all lines': 'Afficher toutes les lignes',
   'Lines': 'Lignes',

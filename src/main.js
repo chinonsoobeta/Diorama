@@ -136,7 +136,7 @@ async function pollLive() {
 // --- start --------------------------------------------------------------------
 const loading = $('loading'), EDGES = ['top', 'tools', 'dock']; // out of reach (inert) until the map is there
 function label() {
-  document.title = say('Viaduct: {city}', { city: say(city.name) }); $('map').setAttribute('aria-label', say('3D map of transit {place}', { place: say(city.place) }));
+  document.title = say('Diorama: {city}', { city: say(city.name) }); $('map').setAttribute('aria-label', say('3D map of transit {place}', { place: say(city.place) }));
 }
 
 async function start() {
@@ -215,7 +215,7 @@ function addClicks() {
 function fail(words, again = true) {
   loading.classList.remove('done'); loading.classList.add('failed'); if (!loading.isConnected) document.body.append(loading);
   loading.querySelector('.ways-out')?.remove(); put(loading.querySelector('p'), words()); for (const id of EDGES) $(id).inert = true;
-  loading.append(el('div', { className: 'ways-out' }, again && el('button', { type: 'button', onclick: () => location.reload() }, say('Reload the page')), el('a', { href: './' }, say('Viaduct home page'))));
+  loading.append(el('div', { className: 'ways-out' }, again && el('button', { type: 'button', onclick: () => location.reload() }, say('Reload the page')), el('a', { href: './' }, say('Diorama home page'))));
 }
 /** The graphics chip took back everything that was drawn, and now lends itself again. Starting over is quick, and the address knows the rest.
  *  If that happens within a minute of the last time, it is left to the reader. */

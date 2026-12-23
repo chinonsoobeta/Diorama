@@ -1,4 +1,4 @@
-Viaduct: licence for the track data
+Diorama: licence for the track data
 
 Each city has two files in this folder, <city>-<mark>.json and <city>-<mark>.bin. The section "shapes" in them holds the
 paths that vehicles follow. Part of it is derived from OpenStreetMap:

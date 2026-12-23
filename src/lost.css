@@ -1,0 +1,4 @@
+/* The page for addresses that lead nowhere. */
+body { min-height: 100vh; min-height: 100svh; padding: 24px; display: grid; place-content: center; justify-items: center; gap: 10px; background: var(--ink); font-size: 19px; font-weight: 600; text-align: center; }
+body > a { margin-top: 14px; padding: 13px 20px 9px; border-radius: 12px; background: var(--signal); color: var(--ink); font-size: 17px; font-weight: 700; line-height: 1.5; text-decoration: none; }
+body > a:hover { background: #ffe07a; }

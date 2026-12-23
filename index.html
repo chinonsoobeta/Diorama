@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b4172">
+  <title data-say>Viaduct, a 3D map of Canadian transit</title>
+  <meta name="description" data-say="content" content="Follow trains, buses, streetcars and ferries on a 3D map of seven Canadian cities. Positions are estimates from timetables and live reports.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Viaduct, a 3D map of Canadian transit">
+  <meta property="og:description" content="Follow trains, buses, streetcars and ferries on a 3D map of seven Canadian cities. Positions are estimates from timetables and live reports.">
+  <script src="/first.js"></script>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/src/base.css">
+  <link rel="stylesheet" href="/src/landing.css">
+</head>
+<body id="top">
+  <section class="hero">
+    <div id="dusk" class="picture" role="img"></div>
+    <header>
+      <a class="brand" href="#top"><svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23h10l7-14h9" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Viaduct</a>
+      <nav data-say="aria-label" aria-label="On this page">
+        <a href="#day" data-say>Time of day</a>
+        <a href="#ride" data-say>Ride along</a>
+        <a href="#cities" data-say>Cities</a>
+        <a href="#positions" data-say>How it works</a>
+      </nav>
+      <button type="button" id="language"></button>
+    </header>
+    <div class="lead">
+      <h1 data-say>A 3D map of Canadian transit</h1>
+      <p data-say>Pick one of seven cities to watch trains, buses, streetcars and ferries move. You can see rush hour from above or follow one bus to its last stop.</p>
+    </div>
+  </section>
+
+  <nav id="choose" data-say="aria-label" aria-label="Choose a city">
+    <a href="map.html?city=vancouver"><i class="dot"></i><span data-say>Vancouver</span></a>
+    <a href="map.html?city=calgary"><i class="dot"></i><span data-say>Calgary</span></a>
+    <a href="map.html?city=edmonton"><i class="dot"></i><span data-say>Edmonton</span></a>
+    <a href="map.html?city=waterloo"><i class="dot"></i><span data-say>Waterloo Region</span></a>
+    <a href="map.html?city=toronto"><i class="dot"></i><span data-say>Toronto</span></a>
+    <a href="map.html?city=ottawa"><i class="dot"></i><span data-say>Ottawa</span></a>
+    <a href="map.html?city=montreal"><i class="dot"></i><span data-say>Montréal</span></a>
+  </nav>
+
+  <main>
+    <section id="day" class="full">
+      <div class="lead">
+        <h2 data-say>A Tuesday in Toronto</h2>
+        <p data-say>Move the slider to see how many vehicles were scheduled to run at each time on December 22, 2026. Compare 8 am with midnight.</p>
+      </div>
+      <div class="stage">
+        <div id="sky" class="picture" role="img"></div>
+        <div class="dial">
+          <div><p id="hour"></p><p id="count"></p></div>
+          <div id="scrub">
+            <svg viewBox="0 0 96 100" preserveAspectRatio="none" aria-hidden="true"><path id="road"/><path id="rail"/></svg>
+            <i></i>
+            <div id="hours" aria-hidden="true"><span data-say>6 am</span><span data-say>noon</span><span data-say>6 pm</span><span data-say>midnight</span></div>
+            <input type="range" id="slider" min="4" max="28" step="0.25" value="17" data-say="aria-label" aria-label="Time of day">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ride" class="full">
+      <div>
+        <h2 data-say>Ride along on the Expo Line</h2>
+        <p data-say>Follow a SkyTrain into downtown Vancouver, or look out its front window. Every city has a few rides to try, and you can board any other bus, streetcar or ferry too.</p>
+        <a class="go" href="map.html?city=vancouver&amp;ride=expo"><span data-say>Ride the Expo Line</span></a>
+        <a class="also" href="map.html?city=vancouver&amp;ride=all" data-say>Watch in cinematic mode</a>
+      </div>
+      <a href="map.html?city=vancouver&amp;ride=expo" tabindex="-1" aria-hidden="true"><img src="img/r-street.webp" width="1500" height="1050" loading="lazy" alt=""></a>
+    </section>
+
+    <section id="cities">
+      <h2 data-say>Transit by city</h2>
+      <table>
+        <thead><tr><th scope="col" data-say>City</th><th scope="col" data-say>Rail and ferries</th><th scope="col" data-say>Buses</th><th scope="col" data-say>Live reports</th><th scope="col" data-say>Vehicles at 5 pm</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="map.html?city=vancouver" data-say>Vancouver</a></th><td data-say>SkyTrain, SeaBus, West Coast Express</td><td>TransLink</td><td data-say>Buses</td><td data-n="1280">1,280</td></tr>
+          <tr><th scope="row"><a href="map.html?city=calgary" data-say>Calgary</a></th><td data-say>CTrain Red and Blue lines</td><td>Calgary Transit</td><td data-say>Buses</td><td data-n="521">521</td></tr>
+          <tr><th scope="row"><a href="map.html?city=edmonton" data-say>Edmonton</a></th><td data-say>Capital, Metro and Valley lines</td><td data-say>Edmonton Transit and its regional partners</td><td data-say>Buses</td><td data-n="542">542</td></tr>
+          <tr><th scope="row"><a href="map.html?city=waterloo" data-say>Waterloo Region</a></th><td data-say>ION light rail</td><td>Grand River Transit</td><td data-say>ION and buses</td><td data-n="168">168</td></tr>
+          <tr><th scope="row"><a href="map.html?city=toronto" data-say>Toronto</a></th><td data-say>Subway, light rail, streetcars, GO trains, UP Express</td><td>TTC, GO, Mississauga, Brampton, Durham, Hamilton</td><td data-say>Streetcars and all buses except GO</td><td data-n="2496">2,496</td></tr>
+          <tr><th scope="row"><a href="map.html?city=ottawa" data-say>Ottawa and Gatineau</a></th><td data-say>O-Train Lines 1, 2 and 4</td><td>OC Transpo, STO</td><td data-say class="none">None</td><td data-n="555">555</td></tr>
+          <tr><th scope="row"><a href="map.html?city=montreal" data-say>Montréal</a></th><td data-say>Métro, REM, exo trains</td><td>STM, exo, Laval, Longueuil</td><td data-say class="none">None</td><td data-n="1703">1,703</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="positions">
+      <h2 data-say>How I estimate vehicle positions</h2>
+      <div>
+        <div><h3 data-say>Published timetables</h3><p data-say>If a bus is due at one stop at 5 pm and the next at 5:10 pm, you’ll see it halfway between them at 5:05 pm.</p></div>
+        <div><h3 data-say>Live reports</h3><p data-say>Some transit agencies share live reports. Positions are checked about every 90 seconds and adjusted to match.</p></div>
+        <div><h3 data-say>If you’re catching a bus</h3><p data-say>Don’t rely on these estimates. Check departure times with your local transit agency.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <p data-say>I built Viaduct as a personal project. It isn’t affiliated with or endorsed by any transit agency.</p>
+      <p id="map-data" data-say>Map data from OpenStreetMap contributors, OpenMapTiles and OpenFreeMap.</p>
+      <div id="exact" lang="en"> <!-- word for word, and in view, as their terms ask -->
+        <p>Route and arrival data used in this product or service is provided by permission of TransLink. TransLink assumes no responsibility for the accuracy or currency of the Data used in this product or service.</p>
+        <p>Data used in this product or service is provided with the permission of Metrolinx. Metrolinx makes no representations or warranties of any kind, express or implied, with respect to the Data and assumes no responsibility for the accuracy or currency of the data used in this product or service.</p>
+      </div>
+      <p data-say>This site sets no cookies and doesn’t track you. It remembers your language, city and weather choice in your browser. Map tiles come from OpenFreeMap and current weather from Environment and Climate Change Canada, so each of them sees your IP address when you use it.</p>
+      <details id="licences"><summary data-say>Data sources and licences</summary><div></div><div></div></details>
+    </div>
+  </footer>
+  <script type="module" src="/src/landing.js"></script>
+</body>
+</html>

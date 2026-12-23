@@ -1,0 +1,37 @@
+Viaduct: licence for the track data
+
+Each city has two files in this folder, <city>-<mark>.json and <city>-<mark>.bin. The section "shapes" in them holds the
+paths that vehicles follow. Part of it is derived from OpenStreetMap:
+
+  Vancouver        SkyTrain
+  Calgary          CTrain
+  Edmonton         LRT
+  Waterloo Region  ION
+  Toronto          subway, light rail and streetcars
+  Ottawa           O-Train
+  Montréal         métro and REM
+
+These paths follow the tracks mapped by OpenStreetMap contributors, near the line that each agency publishes. Their heights
+are estimated from the tunnels, bridges and layers mapped there. Where no track is mapped, they keep the agency's line.
+
+  Contains information from OpenStreetMap, © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+  The paths listed above are made available under the Open Database License (ODbL) 1.0:
+  https://opendatacommons.org/licenses/odbl/1-0/
+
+Everything else comes from the transit agencies: the paths of buses, ferries and all other trains, and the stops, lines and
+timetables. It stays under their terms, which are listed under "Sources" on the map and at the foot of the front page.
+
+How to read the files
+  The .bin file is packed with gzip. Unpacked, it is a row of sections with little-endian numbers. In the .json file, "sections"
+  gives each one as [type, first byte, count of numbers], where f is a 32-bit float, I, H and B are unsigned integers of 32, 16
+  and 8 bits. "routes" and "stops" are lists, and the numbers in the sections count from 0 into them.
+
+  shapes     four floats for each point: metres east and metres north of "origin" (latitude and longitude are in degrees there, longitude
+             first), height in metres, and metres along the path
+  shapeOff   path i has the points from shapeOff[i] up to shapeOff[i + 1]
+  patShape   the path of each stopping pattern
+  profPat    the stopping pattern of each timing
+  tProf      the timing of each trip
+  tRoute     the line of each trip, a place in "routes", where "kind" says what runs on it
+
+  The metres are those of a Web Mercator map (EPSG:3857), counted from "origin" and multiplied by the cosine of its latitude.

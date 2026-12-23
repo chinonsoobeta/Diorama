@@ -1,0 +1,24 @@
+/* What both pages share. */
+@import '@fontsource-variable/overpass';
+:root { --ink: #101c2b; --ground: #0d1724; --raise: #1f3044; --lift: #2b4058; --line: #2b3d52; --edge: #33475d; --text: #eef4f8; --soft: #b9c8d6; --signal: #ffd23f; color-scheme: dark; }
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 400 17px/1.35 'Overpass Variable', system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; }
+ul, ol { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* A stop on a line: a plain dot, or a ringed one for the choice that is on. */
+.dot { flex: none; width: 30px; height: 30px; display: grid; place-items: center; }
+.dot::before { content: ''; width: 16px; height: 16px; border: 0 solid var(--ink); border-radius: 50%; background: #fff; transition: width 0.2s, height 0.2s, border-width 0.2s; }
+[aria-pressed='true'] > .dot::before, [aria-current='true'] > .dot::before, .on > .dot::before { width: 28px; height: 28px; border-width: 7px; box-shadow: 0 0 0 4px var(--signal); }
+
+/* French readers wait a moment for their language, though never long. */
+.wait body { visibility: hidden; animation: show 0s 2.5s forwards; }
+@keyframes show { to { visibility: visible; } }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; } }

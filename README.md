@@ -105,7 +105,7 @@ Don't connect the GitHub repository in Vercel. A build there finds no timetables
 - `vercel.json` holds the security headers. It also lets browsers keep `assets/` and the cities' files for a year, since a changed file gets a new name.
 - The `.bin` files in `data/` are packed already and are sent as they are, without a `Content-Encoding`.
 - Addresses that don't exist get `404.html` and the status 404.
-- `api/live/[city].js` fetches the live reports, as the dev server does at home. Vercel keeps each answer until there may be news, so visitors share one request to the agency every 90 seconds.
+- `api/live/[city].js` fetches the live reports, as the dev server does at home. Vercel keeps each answer until there may be news, so visitors share one request to the agency every 90 seconds, or every 100 for TransLink, which allows 1,000 a day.
 - Vancouver's live reports need the TransLink key: `vercel env add TRANSLINK_API_KEY production`, then deploy again. Without it the map says that live reports aren't available right now, and everything else works.
 - `vercel rollback` brings back the release before.
 

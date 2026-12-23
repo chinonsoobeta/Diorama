@@ -1,5 +1,6 @@
 // Fetches live vehicle positions for the page. It keeps the TransLink key on the server and stays inside
-// TransLink's 1,000 requests a day: one request per 90 s at most, only while someone is watching (960 a day).
+// TransLink's 1,000 requests a day: one request per 100 s at most, only while someone is watching (864 a day).
+// The rest is room for Vercel, which may run a second copy of this for a while.
 import { crc32 } from 'node:zlib';
 import gtfs from 'gtfs-realtime-bindings';
 const MIN_GAP = 90_000, DAY = 86_400_000;
@@ -35,7 +36,7 @@ export function decode(bytes, shift = 0, now = Date.now()) {
 
 /** One city's feeds, fetched together and shared by everyone who asks within the gap. The answer says how many ms to `wait` for a newer one. */
 export function liveProxy(feeds, fetcher = fetch, now = Date.now) {
-  let last = -Infinity, body = null, pending = null;
+  const gap = Math.max(MIN_GAP, ...feeds.map((f) => f.gap ?? 0)); let last = -Infinity, body = null, pending = null;
   async function refresh() {
     last = now(); // set first, so failures also wait their turn
     const lists = await Promise.allSettled(feeds.map(async ({ url, shift }) => {
@@ -51,12 +52,12 @@ export function liveProxy(feeds, fetcher = fetch, now = Date.now) {
     res.setHeader('Content-Type', 'application/json');
     res.setHeader('Cache-Control', 'no-store');
     const answer = (what) => {
-      const wait = Math.max(0, last + MIN_GAP - now());
+      const wait = Math.max(0, last + gap - now());
       res.setHeader('Vercel-CDN-Cache-Control', `max-age=${Math.ceil(wait / 1000)}`); // online, Vercel keeps the answer for everyone until there may be news
       res.end(JSON.stringify({ ...what, wait }));
     };
     try {
-      if (now() - last >= MIN_GAP) pending = refresh();
+      if (now() - last >= gap) pending = refresh();
       await pending;
       answer(body);
     } catch {
@@ -67,7 +68,7 @@ export function liveProxy(feeds, fetcher = fetch, now = Date.now) {
 
 /** Answers /api/live/<city>, but only to this site's own pages: others have no business with the key's daily requests. */
 export function liveRouter(key) {
-  const vancouver = key ? [{ url: `https://gtfsapi.translink.ca/v3/gtfsposition?apikey=${encodeURIComponent(key)}` }] : [];
+  const vancouver = key ? [{ url: `https://gtfsapi.translink.ca/v3/gtfsposition?apikey=${encodeURIComponent(key)}`, gap: 100_000 }] : [];
   if (!key) console.log('There is no TransLink key, so Vancouver has no live reports.');
   const cities = Object.fromEntries(Object.entries({ ...FEEDS, vancouver }).map(([c, f]) => [c, liveProxy(f)]));
   return (req, res) => {

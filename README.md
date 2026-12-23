@@ -107,6 +107,7 @@ Don't connect the GitHub repository in Vercel. A build there finds no timetables
 - Addresses that don't exist get `404.html` and the status 404.
 - `api/live/[city].js` fetches the live reports, as the dev server does at home. Vercel keeps each answer until there may be news, so visitors share one request to the agency every 90 seconds, or every 100 for TransLink, which allows 1,000 a day.
 - Vancouver's live reports need the TransLink key: `vercel env add TRANSLINK_API_KEY production`, then deploy again. Without it the map says that live reports aren't available right now, and everything else works.
+- `public/img/card.jpg` is the picture other sites show with a link to this one. It needs a complete address, so if the site moves, change the address in `index.html` and `map.html`.
 - `vercel rollback` brings back the release before.
 
 ## What is approximate
